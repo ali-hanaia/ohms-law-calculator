@@ -1,0 +1,29 @@
+
+function calculate() {
+    let v = document.getElementById("voltage");
+    let i = document.getElementById("current");
+    let r = document.getElementById("resistance");
+
+    let V = v.value;
+    let I = i.value;
+    let R = r.value;
+
+    let result = document.getElementById("result");
+
+    if (V !== "" && I !== "" && R === "" && Number(I) !== 0) {
+        result.textContent =
+            "Resistance = " + (V / I).toFixed(2) + " Ω";
+    }
+    else if (V !== "" && R !== "" && I === "" && Number(R) !== 0) {
+        result.textContent =
+            "Current = " + (V / R).toFixed(2) + " A";
+    }
+    else if (I !== "" && R !== "" && V === "") {
+        result.textContent =
+            "Voltage = " + (I * R).toFixed(2) + " V";
+    }
+    else {
+        result.textContent =
+            "Enter exactly two valid values!";
+    }
+}
